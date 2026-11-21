@@ -8,6 +8,7 @@ from alembic import context
 from app.core.config import settings
 from app.database.base import Base
 
+import app.models
 # Importa os modelos para registrá-los no Base.metadata
 # Os modelos serão adicionados aqui conforme forem criados.
 
