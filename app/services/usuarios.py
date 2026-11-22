@@ -46,3 +46,24 @@ def cadastrar_usuario(db: Session, dados: UsuarioCadastro):
     except Exception:
         db.rollback()
         raise
+
+def verificar_senha(senha: str, hash_senha: str) -> bool:
+    return contexto.verify(senha, hash_senha)
+
+
+def autenticar_usuario(db: Session, email: str, senha: str):
+    
+    usuario = verificar_email_existente(db, email)
+    
+    if not usuario:
+        return None
+    if not usuario.ativo:
+        return None
+    
+    if verificar_senha(senha, usuario.senha):
+        return usuario
+    
+    return None
+        
+    
+    
